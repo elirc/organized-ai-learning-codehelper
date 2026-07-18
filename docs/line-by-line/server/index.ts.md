@@ -1,0 +1,50 @@
+# Line-by-Line Teaching Notes: `server/index.ts`
+
+Assigned reviewer: **Agent 4**
+
+This document explains each line with two lenses:
+- **What** the line does technically
+- **Why** it is implemented this way from a senior-engineering perspective
+
+| Line | Code | Detailed Explanation |
+| ---: | --- | --- |
+| 1 | <code>import &quot;dotenv/config&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 2 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 3 | <code>import { createApp } from &quot;./app.js&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 4 | <code>import { config } from &quot;./config.js&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 5 | <code>import { OpenAIProvider } from &quot;./services/openaiProvider.js&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 6 | <code>import { FileProjectStore } from &quot;./services/projectStore.js&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 7 | <code>import type { LLMProvider, ProviderResult } from &quot;./types.js&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 8 | <code>import type { ChatRequest } from &quot;../shared/chat.js&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 9 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 10 | <code>class MissingApiKeyProvider implements LLMProvider {</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 11 | <code>  private static readonly message =</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 12 | <code>    &quot;OPENAI_API_KEY is not configured. Add it to your .env file before using /api/chat.&quot;;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 13 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 14 | <code>  async complete(request: ChatRequest): Promise&lt;ProviderResult&gt; {</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 15 | <code>    void request;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 16 | <code>    throw new Error(MissingApiKeyProvider.message);</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 17 | <code>  }</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 18 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 19 | <code>  async stream(request: ChatRequest, onToken: (token: string) =&gt; void): Promise&lt;ProviderResult&gt; {</code> | What: This line defines executable behavior that transforms input into output. Why: Encapsulating logic in functions enables reuse, composability, and focused testing. |
+| 20 | <code>    void request;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 21 | <code>    void onToken;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 22 | <code>    throw new Error(MissingApiKeyProvider.message);</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 23 | <code>  }</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 24 | <code>}</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 25 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 26 | <code>const provider: LLMProvider = config.OPENAI_API_KEY</code> | What: This line declares state or a reusable computed value for subsequent logic. Why: Naming intermediate values improves clarity, testability, and change safety. |
+| 27 | <code>  ? new OpenAIProvider({ apiKey: config.OPENAI_API_KEY, model: config.OPENAI_MODEL })</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 28 | <code>  : new MissingApiKeyProvider();</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 29 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 30 | <code>const app = createApp({</code> | What: This line declares state or a reusable computed value for subsequent logic. Why: Naming intermediate values improves clarity, testability, and change safety. |
+| 31 | <code>  provider,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 32 | <code>  model: config.OPENAI_MODEL,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 33 | <code>  clientOrigin: config.CLIENT_ORIGIN,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 34 | <code>  projectStore: new FileProjectStore()</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 35 | <code>});</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 36 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 37 | <code>app.listen(config.PORT, () =&gt; {</code> | What: This line defines executable behavior that transforms input into output. Why: Encapsulating logic in functions enables reuse, composability, and focused testing. |
+| 38 | <code>  console.log(`API server running on http://localhost:${config.PORT}`);</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 39 | <code>});</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 40 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |

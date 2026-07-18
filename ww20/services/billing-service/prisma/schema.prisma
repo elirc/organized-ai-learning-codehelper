@@ -1,0 +1,50 @@
+// What this file does:
+// Defines the billing-service database schema for invoices and its outbox events.
+// What calls it:
+// Prisma Client generated from this file is used by `services/billing-service/src/lib/db.ts`
+// and `services/billing-service/src/repositories/invoice-repository.ts`.
+// What it calls:
+// PostgreSQL through Prisma.
+// One thing a junior engineer would likely get wrong when writing something similar:
+// Making `externalReference` globally unique instead of tenant-scoped, which breaks multi-tenant isolation semantics.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("BILLING_DATABASE_URL")
+}
+
+model Invoice {
+  id                String   @id @default(uuid())
+  tenantId          String
+  externalReference String
+  amountCents       Int
+  currency          String
+  status            String
+  issuedByUserId    String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([tenantId, externalReference])
+  @@index([tenantId, status, createdAt])
+}
+
+// ⚠️ SENIOR NOTE: Billing timelines are usually queried by tenant and status together, so indexing only `id` leaves operational dashboards slow under load.
+
+model OutboxEvent {
+  id            String    @id @default(uuid())
+  tenantId      String
+  topic         String
+  eventName     String
+  schemaVersion Int
+  payload       Json
+  metadata      Json
+  status        String    @default("pending")
+  attempts      Int       @default(0)
+  createdAt     DateTime  @default(now())
+  publishedAt   DateTime?
+
+  @@index([status, createdAt])
+}

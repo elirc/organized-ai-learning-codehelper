@@ -1,0 +1,51 @@
+# Line-by-Line Teaching Notes: `eslint.config.js`
+
+Assigned reviewer: **Agent 2**
+
+This document explains each line with two lenses:
+- **What** the line does technically
+- **Why** it is implemented this way from a senior-engineering perspective
+
+| Line | Code | Detailed Explanation |
+| ---: | --- | --- |
+| 1 | <code>import js from &quot;@eslint/js&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 2 | <code>import globals from &quot;globals&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 3 | <code>import tseslint from &quot;typescript-eslint&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 4 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 5 | <code>export default tseslint.config(</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 6 | <code>  {</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 7 | <code>    ignores: [&quot;dist/**&quot;, &quot;coverage/**&quot;, &quot;node_modules/**&quot;]</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 8 | <code>  },</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 9 | <code>  js.configs.recommended,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 10 | <code>  ...tseslint.configs.recommended,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 11 | <code>  {</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 12 | <code>    files: [&quot;src/**/*.{ts,tsx}&quot;, &quot;server/**/*.ts&quot;, &quot;shared/**/*.ts&quot;],</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 13 | <code>    ignores: [&quot;**/*.test.ts&quot;, &quot;**/*.test.tsx&quot;],</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 14 | <code>    languageOptions: {</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 15 | <code>      parserOptions: {</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 16 | <code>        project: [&quot;./tsconfig.json&quot;, &quot;./tsconfig.server.json&quot;],</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 17 | <code>        tsconfigRootDir: import.meta.dirname</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 18 | <code>      },</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 19 | <code>      globals: {</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 20 | <code>        ...globals.browser,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 21 | <code>        ...globals.node</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 22 | <code>      }</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 23 | <code>    },</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 24 | <code>    rules: {</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 25 | <code>      &quot;@typescript-eslint/no-floating-promises&quot;: &quot;error&quot;,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 26 | <code>      &quot;@typescript-eslint/no-unused-vars&quot;: [</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 27 | <code>        &quot;error&quot;,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 28 | <code>        {</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 29 | <code>          argsIgnorePattern: &quot;^_&quot;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 30 | <code>        }</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 31 | <code>      ]</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 32 | <code>    }</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 33 | <code>  },</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 34 | <code>  {</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 35 | <code>    files: [&quot;src/**/*.test.tsx&quot;, &quot;server/**/*.test.ts&quot;, &quot;src/test/**/*.ts&quot;],</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 36 | <code>    rules: {</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 37 | <code>      &quot;@typescript-eslint/no-explicit-any&quot;: &quot;off&quot;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 38 | <code>    }</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 39 | <code>  }</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 40 | <code>);</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 41 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |

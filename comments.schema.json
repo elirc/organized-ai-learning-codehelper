@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://codehelper.local/comments.schema.json",
+  "title": "Uploaded Comments Payload",
+  "description": "Accepted comment payload formats for uploaded codebase mode.",
+  "oneOf": [
+    {
+      "type": "array",
+      "items": { "$ref": "#/definitions/commentUnion" }
+    },
+    {
+      "type": "object",
+      "required": ["comments"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "string" }
+          ]
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+              "sha": { "type": "string", "maxLength": 200 }
+            }
+          }
+        },
+        "comments": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/commentUnion" }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "severity": {
+      "type": "string",
+      "enum": ["info", "warning", "error"]
+    },
+    "anchors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "before": { "type": "string", "maxLength": 1000 },
+        "target": { "type": "string", "maxLength": 4000 },
+        "after": { "type": "string", "maxLength": 1000 },
+        "targetHash": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "lineComment": {
+      "type": "object",
+      "required": ["path", "line", "comment"],
+      "additionalProperties": true,
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "line": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "severity": { "$ref": "#/definitions/severity" },
+        "tags": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+        }
+      }
+    },
+    "rangeComment": {
+      "type": "object",
+      "required": ["path", "lineStart", "lineEnd", "comment"],
+      "additionalProperties": true,
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "lineStart": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "lineEnd": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "severity": { "$ref": "#/definitions/severity" },
+        "tags": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+        }
+      }
+    },
+    "anchoredComment": {
+      "type": "object",
+      "required": ["path", "lineStart", "lineEnd", "comment"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "maxLength": 200 },
+        "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "lineStart": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "lineEnd": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "severity": { "$ref": "#/definitions/severity" },
+        "tags": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+        },
+        "anchors": { "$ref": "#/definitions/anchors" }
+      }
+    },
+    "threadedComment": {
+      "type": "object",
+      "required": ["path", "lineStart", "lineEnd", "comment"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "maxLength": 200 },
+        "threadId": { "type": "string", "maxLength": 200 },
+        "author": { "type": "string", "maxLength": 200 },
+        "resolved": { "type": "boolean" },
+        "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "lineStart": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "lineEnd": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "severity": { "$ref": "#/definitions/severity" },
+        "tags": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+        },
+        "anchors": { "$ref": "#/definitions/anchors" }
+      }
+    },
+    "commentUnion": {
+      "oneOf": [
+        { "$ref": "#/definitions/lineComment" },
+        { "$ref": "#/definitions/rangeComment" },
+        { "$ref": "#/definitions/anchoredComment" },
+        { "$ref": "#/definitions/threadedComment" }
+      ]
+    }
+  }
+}

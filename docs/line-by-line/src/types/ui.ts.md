@@ -1,0 +1,56 @@
+# Line-by-Line Teaching Notes: `src/types/ui.ts`
+
+Assigned reviewer: **Agent 3**
+
+This document explains each line with two lenses:
+- **What** the line does technically
+- **Why** it is implemented this way from a senior-engineering perspective
+
+| Line | Code | Detailed Explanation |
+| ---: | --- | --- |
+| 1 | <code>import type { ChatAction, ChatRole, SupportedLanguage } from &quot;@shared/chat&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 2 | <code>import type { UploadedProject } from &quot;@shared/project&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 3 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 4 | <code>export type AppMode = &quot;live-assistant&quot; | &quot;uploaded-codebase&quot;;</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 5 | <code>export type MessageStatus = &quot;complete&quot; | &quot;streaming&quot; | &quot;error&quot;;</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 6 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 7 | <code>export interface UiMessage {</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 8 | <code>  id: string;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 9 | <code>  role: ChatRole;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 10 | <code>  content: string;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 11 | <code>  status: MessageStatus;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 12 | <code>  error?: string;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 13 | <code>}</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 14 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 15 | <code>export interface SelectedCodeContext {</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 16 | <code>  code: string;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 17 | <code>  filePath?: string;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 18 | <code>  startLine?: number;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 19 | <code>  endLine?: number;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 20 | <code>}</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 21 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 22 | <code>export interface LineRange {</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 23 | <code>  startLine: number;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 24 | <code>  endLine: number;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 25 | <code>}</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 26 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 27 | <code>export interface PersistedState {</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 28 | <code>  mode: AppMode;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 29 | <code>  language: SupportedLanguage;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 30 | <code>  action: ChatAction;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 31 | <code>  splitPercent: number;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 32 | <code>  codeByLanguage: Record&lt;SupportedLanguage, string&gt;;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 33 | <code>  selectedContext?: SelectedCodeContext;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 34 | <code>  messagesByMode: Record&lt;AppMode, UiMessage[]&gt;;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 35 | <code>  activeFilePath?: string;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 36 | <code>  openFilePaths: string[];</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 37 | <code>  heuristicsEnabled: boolean;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 38 | <code>}</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 39 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 40 | <code>export interface ProjectViewState {</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 41 | <code>  project?: UploadedProject;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 42 | <code>  activeFilePath?: string;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 43 | <code>  openFilePaths: string[];</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 44 | <code>  visibleRange?: LineRange;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 45 | <code>}</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 46 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |

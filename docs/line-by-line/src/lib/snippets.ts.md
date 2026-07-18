@@ -1,0 +1,59 @@
+# Line-by-Line Teaching Notes: `src/lib/snippets.ts`
+
+Assigned reviewer: **Agent 3**
+
+This document explains each line with two lenses:
+- **What** the line does technically
+- **Why** it is implemented this way from a senior-engineering perspective
+
+| Line | Code | Detailed Explanation |
+| ---: | --- | --- |
+| 1 | <code>import type { SupportedLanguage } from &quot;@shared/chat&quot;;</code> | What: This import pulls external or local modules into the file scope. Why: Explicit imports keep dependencies transparent and make the module graph predictable. |
+| 2 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 3 | <code>export const languageLabels: Record&lt;SupportedLanguage, string&gt; = {</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 4 | <code>  javascript: &quot;JavaScript&quot;,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 5 | <code>  typescript: &quot;TypeScript&quot;,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 6 | <code>  python: &quot;Python&quot;,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 7 | <code>  json: &quot;JSON&quot;,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 8 | <code>  markdown: &quot;Markdown&quot;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 9 | <code>};</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 10 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 11 | <code>const snippets: Record&lt;SupportedLanguage, string&gt; = {</code> | What: This line declares state or a reusable computed value for subsequent logic. Why: Naming intermediate values improves clarity, testability, and change safety. |
+| 12 | <code>  javascript: `function greet(name) {</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 13 | <code>  return \`Hello, \${name}\`;</code> | What: This line exits the current function with a value or early termination. Why: Explicit returns simplify control flow and make outcomes easier to reason about. |
+| 14 | <code>}</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 15 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 16 | <code>console.log(greet(&quot;World&quot;));`,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 17 | <code>  typescript: `type User = {</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 18 | <code>  id: string;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 19 | <code>  name: string;</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 20 | <code>};</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 21 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 22 | <code>function describeUser(user: User): string {</code> | What: This line defines executable behavior that transforms input into output. Why: Encapsulating logic in functions enables reuse, composability, and focused testing. |
+| 23 | <code>  return \`\${user.name} (\${user.id})\`;</code> | What: This line exits the current function with a value or early termination. Why: Explicit returns simplify control flow and make outcomes easier to reason about. |
+| 24 | <code>}</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 25 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 26 | <code>console.log(describeUser({ id: &quot;u1&quot;, name: &quot;Taylor&quot; }));`,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 27 | <code>  python: `def greet(name: str) -&gt; str:</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 28 | <code>    return f&quot;Hello, {name}&quot;</code> | What: This line exits the current function with a value or early termination. Why: Explicit returns simplify control flow and make outcomes easier to reason about. |
+| 29 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 30 | <code>print(greet(&quot;World&quot;))`,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 31 | <code>  json: `{</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 32 | <code>  &quot;project&quot;: &quot;code-helper&quot;,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 33 | <code>  &quot;version&quot;: 1,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 34 | <code>  &quot;features&quot;: [&quot;editor&quot;, &quot;chat&quot;, &quot;selection-context&quot;]</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 35 | <code>}`,</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 36 | <code>  markdown: `# Code Helper</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 37 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 38 | <code>Use the editor on the left and ask the assistant on the right for:</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 39 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 40 | <code>- Explanations</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 41 | <code>- Bug spotting</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 42 | <code>- Refactors</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 43 | <code>- Test generation`</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 44 | <code>};</code> | What: This line participates in the local implementation flow (data shaping, control flow, or integration glue). Why: Keeping each step explicit improves debuggability and long-term maintainability. |
+| 45 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |
+| 46 | <code>export function createDefaultCodeByLanguage(): Record&lt;SupportedLanguage, string&gt; {</code> | What: This line exposes a symbol as part of the module's public API. Why: Explicit exports define boundaries between internal implementation and reusable contract. |
+| 47 | <code>  return { ...snippets };</code> | What: This line exits the current function with a value or early termination. Why: Explicit returns simplify control flow and make outcomes easier to reason about. |
+| 48 | <code>}</code> | What: This structural delimiter opens or closes an object, array, or block scope. Why: Correct structural boundaries ensure parser correctness and keep nesting understandable. |
+| 49 | <code>&nbsp;</code> | What: This is an intentional blank line separating logical blocks for readability. Why: Clear visual grouping reduces cognitive load during maintenance and code reviews. |

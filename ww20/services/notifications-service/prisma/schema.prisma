@@ -1,0 +1,55 @@
+// What this file does:
+// Defines the notifications-service read-side schema for deliveries, inbox dedupe, and dead-letter records.
+// What calls it:
+// Prisma Client generated from this file is used by `services/notifications-service/src/lib/db.ts`
+// and `services/notifications-service/src/repositories/notification-repository.ts`.
+// What it calls:
+// PostgreSQL through Prisma.
+// One thing a junior engineer would likely get wrong when writing something similar:
+// Skipping the inbox table and assuming the broker will never redeliver an event.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("NOTIFICATIONS_DATABASE_URL")
+}
+
+model NotificationDelivery {
+  id            String   @id @default(uuid())
+  tenantId      String
+  sourceEventId String
+  channel       String
+  template      String
+  recipient     String
+  status        String
+  payload       Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([tenantId, sourceEventId, template])
+  @@index([tenantId, status, createdAt])
+}
+
+// ⚠️ SENIOR NOTE: Idempotency state needs a unique source event key; retries and replays are normal, not exceptional, in event-driven systems.
+
+model EventInbox {
+  id          String   @id @default(uuid())
+  tenantId    String
+  sourceEvent String   @unique
+  eventName   String
+  consumedAt  DateTime @default(now())
+}
+
+model DeadLetterEvent {
+  id           String   @id @default(uuid())
+  tenantId     String
+  eventName    String
+  payload      Json
+  errorMessage String
+  attempts     Int
+  createdAt    DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+}
