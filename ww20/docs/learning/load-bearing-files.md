@@ -41,6 +41,7 @@
 - What it calls: `billingDb` from `services/billing-service/src/lib/db.ts`.
 - What would break or become insecure if this file were wrong: Invoice updates could target another tenant’s rows or lose outbox state.
 - What a junior engineer would likely miswrite here: Performing the ownership check once before the transaction and not re-applying it inside the write.
+- What it still gets wrong: the transaction re-checks the *tenant* but not the *status*. `updateInvoiceStatus()` (lines 90-130) runs `updateMany({ where: { id, tenantId } })` with no `status` predicate, while the transition rule was checked earlier, outside the transaction, against a separate read (`services/billing-service/src/services/invoice-service.ts:90-100`). Two concurrent requests on an `issued` invoice - one to `paid`, one to `void` - both pass the check, both write, the last one wins, and both emit a status-changed event. The SENIOR NOTE at `invoice-service.ts:123` describes the intent, not what the code guarantees. A fix is `where: { id, tenantId, status: previousStatus }` and treating `count === 0` as a conflict.
 
 ## `services/notifications-service/src/consumers/billing-events-consumer.ts`
 - What it does: Turns raw broker payloads into validated, retried, dead-letter-aware handler calls.
@@ -48,6 +49,7 @@
 - What it calls: `consumeWithRetry()` in `packages/platform/src/events/consumer.ts`, the event schemas in `packages/contracts/src/events`, and notification logic in `services/notifications-service/src/services/notification-service.ts`.
 - What would break or become insecure if this file were wrong: Poison messages would either loop forever or vanish without DLQ visibility.
 - What a junior engineer would likely miswrite here: Handling retries in the repository or service layer instead of the consumer boundary.
+- What to notice: `consumeWithRetry()` retries immediately in a `while` loop with no delay (`packages/platform/src/events/consumer.ts:38-60`), so a transient outage burns all attempts in milliseconds; and a schema-invalid event throws at `schema.parse` (line 35) *before* the retry loop, so it never reaches the dead-letter writer.
 
 ## `services/notifications-service/src/repositories/notification-repository.ts`
 - What it does: Stores notification deliveries, event inbox records, and dead-letter rows.
@@ -55,3 +57,4 @@
 - What it calls: `notificationsDb` from `services/notifications-service/src/lib/db.ts`.
 - What would break or become insecure if this file were wrong: Duplicate notifications on broker retries, or dead letters without tenant attribution.
 - What a junior engineer would likely miswrite here: Omitting the inbox record because the initial demo only sees each event once.
+- What it still gets wrong: `recordNotification()` stores `eventName: record.template` in the inbox (line 59), so `EventInbox.eventName` holds `invoice-issued`/`welcome-invite` rather than the event's name; and `listDeadLetters()` (lines 28-34) is not tenant-scoped.

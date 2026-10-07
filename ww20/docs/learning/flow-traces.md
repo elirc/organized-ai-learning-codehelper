@@ -10,8 +10,8 @@
 7. `services/users-service/src/routes/memberships.ts` — route handler calls `inviteMemberInputSchema.parse()` and then `service.inviteMember()`.
 8. `services/users-service/src/services/user-service.ts` — `createUserService().inviteMember()` builds event metadata and repository input.
 9. `services/users-service/src/repositories/user-repository.ts` — `inviteMembership()` writes `Membership` plus `OutboxEvent`.
-10. `packages/platform/src/events/publisher.ts` — `LoggingEventPublisher.publish()` logs the event publication.
-11. Returns `{ membership }`.
+10. `packages/platform/src/events/publisher.ts` — `LoggingEventPublisher.publish()` logs the event publication. This call is made directly by the service *after* the transaction commits (`services/users-service/src/services/user-service.ts:70`); nothing reads the `OutboxEvent` row, which stays `status = "pending"` forever (`services/users-service/prisma/schema.prisma:44`).
+11. Returns `201` with `{ membership }`.
 
 ## Flow: Billing manager creates an invoice
 1. `apps/web/src/app/page.tsx` — Create Invoice form calls `useCreateInvoice().mutate()`.
@@ -41,6 +41,8 @@
 4. `services/billing-service/src/services/invoice-service.ts` — `allowedTransitions[...]` rejects the requested transition and throws `INVALID_STATUS_TRANSITION`.
 5. `services/billing-service/src/routes/invoices.ts` — catch block maps the workflow error to HTTP `409`.
 6. Returns `{ error: "INVALID_STATUS_TRANSITION" }`.
+
+Note: this `409` is what the **billing service** returns. Through the gateway the caller sees a `500` instead: `ServiceClient.request()` turns any non-2xx upstream response into a thrown `Error(body.error)` (`services/gateway/src/clients/service-client.ts:40-45`), the gateway route does not catch it (`services/gateway/src/routes/invoices.ts:76-84`), and the gateway app registers no error handler (`services/gateway/src/app.ts:20-31`), so Fastify's default handler answers 500. The same applies to `404 INVOICE_NOT_FOUND`, and to Zod `.parse()` failures in any route, which also surface as 500 rather than 400.
 
 ## Flow: Invoice event consumed into notification delivery
 1. `services/notifications-service/src/consumers/billing-events-consumer.ts` — `handleInvoiceIssuedEvent()` receives the raw event.

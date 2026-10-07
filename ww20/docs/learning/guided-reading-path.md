@@ -77,3 +77,40 @@
 **What to look for:** Each mutation invalidating only the relevant query keys.
 **What to trace:** Compare the hooks to `apps/web/src/lib/api-client.ts` and the page in `apps/web/src/app/page.tsx`.
 **What a junior would likely miss:** Putting fetch logic in the page would make the UI harder to reason about than the backend.
+
+## Practice after the reading path
+
+Each exercise has a **Goal**, an optional **Hint**, and a **Check** you can confirm against the code as it is. Checks 1-6 need only reading or `grep`; 7-8 need `pnpm install` first (they were designed against the code but not executed in the 2026-10-06 documentation pass).
+
+**1. Name the trust source (easy).**
+- Goal: Find where `tenantId` for an invite comes from.
+- Check: `services/gateway/src/routes/memberships.ts` parses only `email` and `role` with `inviteMemberInputSchema` (line 46); `tenantId` comes from the verified session built by `requireSession()` (`packages/platform/src/auth/session.ts:32-52`). Write one sentence on why a `tenantId` in the request body would be a vulnerability.
+
+**2. Read the matrix (easy).**
+- Goal: List every role that can call `updateInvoiceStatus`.
+- Check: `packages/platform/src/auth/permissions.ts:17` - `platform_admin` and `billing_manager` only. Explain why `tenant_admin` can create but not change status.
+
+**3. Find the defence in depth (easy).**
+- Goal: Confirm that billing re-checks auth even though the gateway already did.
+- Check: `grep -n "authorizeRequest" services/billing-service/src/routes/invoices.ts` shows a call in each of its three routes (lines 36, 48, 61).
+
+**4. Where does a 409 go? (medium).**
+- Goal: Follow `INVALID_STATUS_TRANSITION` from the billing service to the browser.
+- Check: billing maps it to 409 (`services/billing-service/src/routes/invoices.ts:79-81`); the gateway's `ServiceClient.request()` throws on any non-2xx (`services/gateway/src/clients/service-client.ts:42-45`); `grep -rn "setErrorHandler" services` finds nothing. Conclude what status the browser sees (500) and propose where to map upstream errors.
+
+**5. The outbox nobody reads (medium).**
+- Goal: Decide whether events are delivered via the outbox.
+- Check: `grep -rn "outboxEvent." --include=*.ts services` finds three `tx.outboxEvent.create` calls (two in the billing repository, one in the users repository) and the record fields passed to them - no `findMany`, no `update` of `status` or `publishedAt` (`services/billing-service/prisma/schema.prisma:44-47`). The real "publish" is a log line called after commit (`services/billing-service/src/services/invoice-service.ts:80`, `137`). Write down what happens to the event if the process dies between commit and that call.
+
+**6. A race the transaction does not stop (hard).**
+- Goal: Show that two concurrent status changes can both succeed.
+- Hint: compare the predicate in `updateMany` (`services/billing-service/src/repositories/invoice-repository.ts:98-106`) with where the transition rule is checked (`services/billing-service/src/services/invoice-service.ts:90-100`).
+- Check: your timeline has both requests reading `issued`, both passing `allowedTransitions.issued`, and both `updateMany` calls returning `count === 1`. Your fix adds `status: <the status that was read>` to the `where` and maps `count === 0` to a 409.
+
+**7. Pin the race fix with a unit test (hard; needs `pnpm install`).**
+- Goal: In `tests/billing/`, write a test (same shape as `tests/billing/invoice-status.test.ts`) that starts from an `issued` invoice, moves it to `paid`, and asserts that `repository.updateInvoiceStatus` was asked to update *only if the status is still `issued`*.
+- Check: today the call is `updateInvoiceStatus(tenantId, invoiceId, nextStatus, outboxRecord)` (`invoice-service.ts:124-135`); the previous status appears only inside the event payload, never as an update condition, so an assertion on an explicit expected-status argument fails. After your fix it passes and `pnpm test` reports 5 tests.
+
+**8. Tenant-scope the dead letters (hard; needs `pnpm install`).**
+- Goal: Make `listDeadLetters` tenant-scoped for `support_agent` while keeping a global view for `platform_admin`.
+- Check: a new test in the style of `tests/users/tenant-isolation.test.ts` asserts `deadLetterEvent.findMany` is called with `where: { tenantId }` for a support agent's session. Before your change, `services/notifications-service/src/repositories/notification-repository.ts:28-34` calls it with no `where`.

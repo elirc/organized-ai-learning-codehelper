@@ -6,12 +6,12 @@ Decision: use REST for commands and versioned events for cross-service reactions
 Why: command ownership stays explicit, while async consumers still demonstrate eventual consistency.
 
 ## Stage 2 — Lock auth, RBAC, and tenant context first
-Built: [packages/platform/src/auth/types.ts](/c:/Users/Owner/Desktop/ww20/packages/platform/src/auth/types.ts), [packages/platform/src/auth/session.ts](/c:/Users/Owner/Desktop/ww20/packages/platform/src/auth/session.ts), [packages/platform/src/auth/permissions.ts](/c:/Users/Owner/Desktop/ww20/packages/platform/src/auth/permissions.ts), and [packages/platform/src/http/with-auth.ts](/c:/Users/Owner/Desktop/ww20/packages/platform/src/http/with-auth.ts).
+Built: [packages/platform/src/auth/types.ts](../../packages/platform/src/auth/types.ts), [packages/platform/src/auth/session.ts](../../packages/platform/src/auth/session.ts), [packages/platform/src/auth/permissions.ts](../../packages/platform/src/auth/permissions.ts), and [packages/platform/src/http/with-auth.ts](../../packages/platform/src/http/with-auth.ts).
 Decision: `tenantId` lives in the session context instead of being passed as arbitrary input.
 Why: every service can enforce isolation from the same trusted context.
 
 ## Stage 3 — Define shared contracts before services
-Built: [packages/contracts/src/schemas/common.ts](/c:/Users/Owner/Desktop/ww20/packages/contracts/src/schemas/common.ts) and the event files in [packages/contracts/src/events](/c:/Users/Owner/Desktop/ww20/packages/contracts/src/events).
+Built: [packages/contracts/src/schemas/common.ts](../../packages/contracts/src/schemas/common.ts) and the event files in [packages/contracts/src/events](../../packages/contracts/src/events).
 Decision: keep request DTO schemas separate from event schemas.
 Why: HTTP commands and async events evolve at different rates and should not be accidentally coupled.
 
@@ -21,12 +21,12 @@ Decision: one Postgres container, but separate service databases and separate Pr
 Why: it teaches service ownership without making the local learning setup too heavy.
 
 ## Stage 5 — Build the async notification side
-Built: [services/notifications-service/src/services/notification-service.ts](/c:/Users/Owner/Desktop/ww20/services/notifications-service/src/services/notification-service.ts), [services/notifications-service/src/consumers/billing-events-consumer.ts](/c:/Users/Owner/Desktop/ww20/services/notifications-service/src/consumers/billing-events-consumer.ts), and the inbox/DLQ repository.
+Built: [services/notifications-service/src/services/notification-service.ts](../../services/notifications-service/src/services/notification-service.ts), [services/notifications-service/src/consumers/billing-events-consumer.ts](../../services/notifications-service/src/consumers/billing-events-consumer.ts), and the inbox/DLQ repository.
 Decision: model retries and dead letters in shared consumer infrastructure instead of burying them in each handler.
 Why: consumer reliability policy should be consistent across handlers.
 
 ## Stage 6 — Add the operator console and targeted tests
-Built: the Next.js dashboard in [apps/web/src/app/page.tsx](/c:/Users/Owner/Desktop/ww20/apps/web/src/app/page.tsx) plus focused tests in [tests](/c:/Users/Owner/Desktop/ww20/tests).
+Built: the Next.js dashboard in [apps/web/src/app/page.tsx](../../apps/web/src/app/page.tsx) plus focused tests in [tests](../../tests).
 Decision: keep the UI thin and route everything through the gateway.
 Why: the project’s learning value is in backend boundaries, not frontend-local business logic.
 

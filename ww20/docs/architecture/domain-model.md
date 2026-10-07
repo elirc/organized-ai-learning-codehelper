@@ -62,31 +62,33 @@ erDiagram
   EventInbox ||--o{ DeadLetterEvent : on_failure
 ```
 
+The relationship lines are conceptual. None of the three `schema.prisma` files declares a Prisma relation between these models, and `DeadLetterEvent` rows are written by the consumer wrapper, not linked to `EventInbox`. Each `OutboxEvent` has `status` (default `"pending"`) and `publishedAt` columns (`services/billing-service/prisma/schema.prisma:44-47`), but no code ever updates them - there is no outbox relay; see exercise 5 in `docs/learning/guided-reading-path.md`.
+
 Entities and owning code:
 
 - `Membership`
-  Schema/model: [services/users-service/prisma/schema.prisma](/c:/Users/Owner/Desktop/ww20/services/users-service/prisma/schema.prisma)
-  Primary service logic: [services/users-service/src/services/user-service.ts](/c:/Users/Owner/Desktop/ww20/services/users-service/src/services/user-service.ts) via `createUserService().inviteMember()`
+  Schema/model: [services/users-service/prisma/schema.prisma](../../services/users-service/prisma/schema.prisma)
+  Primary service logic: [services/users-service/src/services/user-service.ts](../../services/users-service/src/services/user-service.ts) via `createUserService().inviteMember()`
 - `OutboxEvent` in users service
-  Schema/model: [services/users-service/prisma/schema.prisma](/c:/Users/Owner/Desktop/ww20/services/users-service/prisma/schema.prisma)
-  Primary service logic: [services/users-service/src/repositories/user-repository.ts](/c:/Users/Owner/Desktop/ww20/services/users-service/src/repositories/user-repository.ts) via `inviteMembership()`
+  Schema/model: [services/users-service/prisma/schema.prisma](../../services/users-service/prisma/schema.prisma)
+  Primary service logic: [services/users-service/src/repositories/user-repository.ts](../../services/users-service/src/repositories/user-repository.ts) via `inviteMembership()`
 - `Invoice`
-  Schema/model: [services/billing-service/prisma/schema.prisma](/c:/Users/Owner/Desktop/ww20/services/billing-service/prisma/schema.prisma)
-  Primary service logic: [services/billing-service/src/services/invoice-service.ts](/c:/Users/Owner/Desktop/ww20/services/billing-service/src/services/invoice-service.ts) via `createInvoice()` and `updateInvoiceStatus()`
+  Schema/model: [services/billing-service/prisma/schema.prisma](../../services/billing-service/prisma/schema.prisma)
+  Primary service logic: [services/billing-service/src/services/invoice-service.ts](../../services/billing-service/src/services/invoice-service.ts) via `createInvoice()` and `updateInvoiceStatus()`
 - `OutboxEvent` in billing service
-  Schema/model: [services/billing-service/prisma/schema.prisma](/c:/Users/Owner/Desktop/ww20/services/billing-service/prisma/schema.prisma)
-  Primary service logic: [services/billing-service/src/repositories/invoice-repository.ts](/c:/Users/Owner/Desktop/ww20/services/billing-service/src/repositories/invoice-repository.ts) via `createInvoice()` and `updateInvoiceStatus()`
+  Schema/model: [services/billing-service/prisma/schema.prisma](../../services/billing-service/prisma/schema.prisma)
+  Primary service logic: [services/billing-service/src/repositories/invoice-repository.ts](../../services/billing-service/src/repositories/invoice-repository.ts) via `createInvoice()` and `updateInvoiceStatus()`
 - `NotificationDelivery`
-  Schema/model: [services/notifications-service/prisma/schema.prisma](/c:/Users/Owner/Desktop/ww20/services/notifications-service/prisma/schema.prisma)
-  Primary service logic: [services/notifications-service/src/services/notification-service.ts](/c:/Users/Owner/Desktop/ww20/services/notifications-service/src/services/notification-service.ts) via `handleUserInvited()`, `handleInvoiceIssued()`, and `handleInvoiceStatusChanged()`
+  Schema/model: [services/notifications-service/prisma/schema.prisma](../../services/notifications-service/prisma/schema.prisma)
+  Primary service logic: [services/notifications-service/src/services/notification-service.ts](../../services/notifications-service/src/services/notification-service.ts) via `handleUserInvited()`, `handleInvoiceIssued()`, and `handleInvoiceStatusChanged()`
 - `EventInbox`
-  Schema/model: [services/notifications-service/prisma/schema.prisma](/c:/Users/Owner/Desktop/ww20/services/notifications-service/prisma/schema.prisma)
-  Primary service logic: [services/notifications-service/src/repositories/notification-repository.ts](/c:/Users/Owner/Desktop/ww20/services/notifications-service/src/repositories/notification-repository.ts) via `hasProcessedEvent()` and `recordNotification()`
+  Schema/model: [services/notifications-service/prisma/schema.prisma](../../services/notifications-service/prisma/schema.prisma)
+  Primary service logic: [services/notifications-service/src/repositories/notification-repository.ts](../../services/notifications-service/src/repositories/notification-repository.ts) via `hasProcessedEvent()` and `recordNotification()`
 - `DeadLetterEvent`
-  Schema/model: [services/notifications-service/prisma/schema.prisma](/c:/Users/Owner/Desktop/ww20/services/notifications-service/prisma/schema.prisma)
-  Primary service logic: [services/notifications-service/src/repositories/notification-repository.ts](/c:/Users/Owner/Desktop/ww20/services/notifications-service/src/repositories/notification-repository.ts) via `writeDeadLetter()`
+  Schema/model: [services/notifications-service/prisma/schema.prisma](../../services/notifications-service/prisma/schema.prisma)
+  Primary service logic: [services/notifications-service/src/repositories/notification-repository.ts](../../services/notifications-service/src/repositories/notification-repository.ts) via `writeDeadLetter()`
 
 Tenant modeling note:
 
-- Tenant identity is carried in the authenticated session shape in [packages/platform/src/auth/types.ts](/c:/Users/Owner/Desktop/ww20/packages/platform/src/auth/types.ts).
+- Tenant identity is carried in the authenticated session shape in [packages/platform/src/auth/types.ts](../../packages/platform/src/auth/types.ts).
 - Each service persists only the tenant-owned data it needs. There is no shared global `Tenant` table in code, which keeps service ownership clearer for this project.

@@ -1,5 +1,7 @@
 # Testing Rationale
 
+The suite is four `test(...)` cases in four files under `tests/`, run with `pnpm test` (`vitest run`, config in `vitest.config.ts`) after `pnpm install`. None needs a database: the billing and users tests inject `vi.fn()` repositories, the contracts test calls a Zod schema directly, and the gateway test uses Fastify's `app.inject` with a token signed by the default `dev-only-secret`. (Counted 2026-10-06; not executed in that documentation pass because dependencies were not installed.)
+
 ## `tenant_member cannot update invoice status through the protected gateway route` in `tests/gateway/permissions.test.ts`
 This is worth testing because authorization bugs at the gateway edge can still trigger downstream side effects even when the UI looks correct. The test forces a low-privilege role through a real protected route and confirms the rejection happens before any forwarding logic. In a fuller production suite, I would add matrix coverage for every role against every gateway permission and at least one downstream service route to prove defense in depth.
 
